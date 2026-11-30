@@ -2,7 +2,6 @@ extends Control
 
 @onready var motion: Node = $MotionState
 @onready var number: Label = $Center/Number
-@onready var info: Label = $Info
 @onready var idle_animation: AnimatedSprite2D = $IdleAnimation
 @onready var walk_animation: AnimatedSprite2D = $WalkAnimation
 @onready var turn_animation: AnimatedSprite2D = $TurnAnimation
@@ -13,15 +12,6 @@ func _ready() -> void:
 	resized.connect(_fit_idle_animation)
 	_fit_idle_animation()
 	_on_state_changed(motion.state)
-
-
-func _process(_delta: float) -> void:
-	var source := "iPhone sensors" if OS.has_feature("ios") else "Desktop: hold SPACE to walk, R to turn"
-	if OS.has_feature("ios") and not motion.sensor_available:
-		source = "Waiting for sensor data"
-	info.text = "%s\nMovement: %.2f   Turn: %.2f rad/s\nAccel: %s\nGyro: %s" % [
-		source, motion.movement_strength, motion.turn_strength, motion.acceleration, motion.gyroscope
-	]
 
 
 func _on_state_changed(state: int) -> void:
